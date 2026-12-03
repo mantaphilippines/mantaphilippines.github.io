@@ -223,15 +223,14 @@
         var priceHtml = line.price == null
           ? '<p class="cart-line-price is-ask">Price on request</p>'
           : '<p class="cart-line-price">' + peso(line.price * line.qty) + "</p>";
-        var meta = [];
-        if (line.variant) meta.push(escapeHtml(line.variant));
-        if (line.price != null) meta.push(peso(line.price) + " each");
+        var title = line.variant ? (line.name + " — " + line.variant) : line.name;
+        var meta = line.price != null ? peso(line.price) + " each" : "";
         return (
           '<li class="cart-line" data-key="' + escapeHtml(line.key) + '">' +
             '<img src="' + escapeHtml(line.thumb) + '" width="320" height="320" alt="">' +
             "<div>" +
-              '<p class="cart-line-name">' + escapeHtml(line.name) + "</p>" +
-              (meta.length ? '<p class="cart-line-meta">' + meta.join(" · ") + "</p>" : "") +
+              '<p class="cart-line-name">' + escapeHtml(title) + "</p>" +
+              (meta ? '<p class="cart-line-meta">' + meta + "</p>" : "") +
               priceHtml +
               '<div class="qty" style="margin-top:0.45rem">' +
                 '<button type="button" class="qty-btn" data-line-qty="-1" aria-label="Decrease quantity">−</button>' +

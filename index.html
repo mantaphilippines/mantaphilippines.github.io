@@ -27,7 +27,7 @@
   <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;600;700;800;900&amp;family=Barlow:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;500;600;700&amp;family=Barlow:wght@400;500&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/styles.css">
   <link rel="preload" as="image" href="assets/images/hero-banner-sm.webp" imagesrcset="assets/images/hero-banner-sm.webp 1400w, assets/images/hero-banner.webp 2033w" imagesizes="100vw">
 </head>
@@ -40,20 +40,17 @@
     </a>
     <input type="checkbox" id="nav-open" class="nav-checkbox">
     <nav class="site-nav" id="site-nav" aria-label="Primary">
-      <a href="#catalogue">Catalogue</a>
-      <a href="#how-to-order">How to order</a>
-      <a href="#distributors">Distributors</a>
-      <button type="button" class="btn btn-ghost btn-sm js-open-cart">View order</button>
+      <a href="#catalogue" data-filter="goggles">Goggles</a>
+      <a href="#catalogue" data-filter="training">Training</a>
+      <a href="#catalogue" data-filter="caps">Caps</a>
     </nav>
-    <div class="header-end">
-      <button type="button" class="cart-toggle js-open-cart" aria-controls="order-drawer" aria-expanded="false" aria-label="Order, empty">
-        <span class="cart-toggle-label">Order</span>
-        <span class="cart-count" data-empty="true">0</span>
-      </button>
-      <label for="nav-open" class="nav-toggle" aria-controls="site-nav" aria-label="Open menu">
-        <span class="nav-toggle-bars" aria-hidden="true"></span>
-      </label>
-    </div>
+    <button type="button" class="cart-toggle js-open-cart" aria-controls="order-drawer" aria-expanded="false" aria-label="Order, empty">
+      <svg class="bag" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 8h11l-.8 12H7.3L6.5 8z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M9 8V7a3 3 0 0 1 6 0v1" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+      <span class="cart-count" data-empty="true">0</span>
+    </button>
+    <label for="nav-open" class="nav-toggle" aria-controls="site-nav" aria-label="Open menu">
+      <span class="nav-toggle-bars" aria-hidden="true"></span>
+    </label>
   </header>
 
   <main>
@@ -62,123 +59,138 @@
         <img src="assets/images/hero-banner-sm.webp" srcset="assets/images/hero-banner-sm.webp 1400w, assets/images/hero-banner.webp 2033w" sizes="100vw" width="2033" height="774" alt="MANTA training fins, racing goggles and printed caps on the pool deck, with the MANTA logo">
       </div>
       <div class="hero-copy">
-        <div class="accent-bar" aria-hidden="true"></div>
-        <h1>Built for swimmers.<br>Made for the water.</h1>
-        <p class="lede">Performance swimming equipment for athletes across the Philippines. Add items to your order, then send it in Messenger or by email. We ship nationwide.</p>
-        <div class="actions">
-          <a class="btn btn-primary" href="#catalogue">Browse the catalogue</a>
-          <button type="button" class="btn btn-ghost js-open-cart">View your order</button>
-        </div>
-        <p class="notice"><strong>How to buy:</strong> Payment and shipping are confirmed by our team in Messenger. No payment is taken on this site.</p>
+        <h1>Built for swimmers.</h1>
+        <a class="btn btn-primary" href="#catalogue">Shop the catalogue</a>
       </div>
     </section>
 
     <section class="catalogue" id="catalogue">
       <div class="wrap">
-        <p class="eyebrow">The catalogue</p>
-        <h2 class="section-title">Gear for the water</h2>
-        <p class="section-intro">Choose a product, pick a variant, design or size when there is one, and add it to your order. We ship nationwide.</p>
-        <nav class="cat-jumps" aria-label="Catalogue groups">
-          <a href="#goggles">Goggles</a>
-          <a href="#training">Training gear</a>
-          <a href="#caps">Caps</a>
-        </nav>
+        <div class="filters" role="toolbar" aria-label="Catalogue categories">
+          <button type="button" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" data-filter="goggles" aria-pressed="false">Goggles</button>
+          <button type="button" data-filter="training" aria-pressed="false">Training</button>
+          <button type="button" data-filter="caps" aria-pressed="false">Caps</button>
+        </div>
 
         <div class="group" id="goggles">
-          <h3 class="group-title">Goggles</h3>
-          <div class="grid grid-3">
+          <h2 class="group-title">Goggles</h2>
+          <div class="grid">
 
             <article class="card" id="sting-elite" data-id="sting-elite" data-name="Sting Elite" data-price="2420">
-              <div class="card-media is-photo">
-                <img class="card-photo" src="assets/images/sting-elite.webp" width="800" height="1000" alt="MANTA Sting Elite racing goggles">
-              </div>
-              <div class="card-body">
-                <p class="eyebrow">Racing goggles</p>
-                <h3>Sting Elite</h3>
-                <p class="desc">Racing goggles built for the heat and the pace clock.</p>
-                <p class="price">₱2,420 <span class="price-note">All variants</span></p>
-                <div class="variants" role="group" aria-label="Sting Elite variants">
-                <button type="button" data-variant="Variant 1" data-media="photo" data-full="assets/images/sting-elite.webp" aria-label="View Sting Elite variant 1" aria-pressed="true"><img src="assets/images/sting-elite-thumb.webp" width="320" height="320" alt="" decoding="async"></button>
-                <button type="button" data-variant="Variant 2" data-media="photo" data-full="assets/images/sting-elite-v2.webp" aria-label="View Sting Elite variant 2" aria-pressed="false"><img src="assets/images/sting-elite-v2-thumb.webp" width="320" height="320" alt="" decoding="async"></button>
-                <button type="button" data-variant="Variant 3" data-media="photo" data-full="assets/images/sting-elite-v3.webp" aria-label="View Sting Elite variant 3" aria-pressed="false"><img src="assets/images/sting-elite-v3-thumb.webp" width="320" height="320" alt="" decoding="async"></button>
-                <button type="button" data-variant="Variant 4" data-media="photo" data-full="assets/images/sting-elite-v4.webp" aria-label="View Sting Elite variant 4" aria-pressed="false"><img src="assets/images/sting-elite-v4-thumb.webp" width="320" height="320" alt="" decoding="async"></button>
-                <button type="button" data-variant="Variant 5" data-media="photo" data-full="assets/images/sting-elite-v5.webp" aria-label="View Sting Elite variant 5" aria-pressed="false"><img src="assets/images/sting-elite-v5-thumb.webp" width="320" height="320" alt="" decoding="async"></button>
-                <button type="button" data-variant="Variant 6" data-media="photo" data-full="assets/images/sting-elite-v6.webp" aria-label="View Sting Elite variant 6" aria-pressed="false"><img src="assets/images/sting-elite-v6-thumb.webp" width="320" height="320" alt="" decoding="async"></button>
-                <button type="button" data-variant="Variant 7" data-media="photo" data-full="assets/images/sting-elite-v7.webp" aria-label="View Sting Elite variant 7" aria-pressed="false"><img src="assets/images/sting-elite-v7-thumb.webp" width="320" height="320" alt="" decoding="async"></button>
-                </div>
-                <div class="card-actions">
-                  <p class="coming-soon-note" hidden>This colour is coming soon.</p>
-                  <p class="size-error" hidden>Please choose a size.</p>
-                  <div class="add-row">
-                    <div class="qty">
-                      <button type="button" class="qty-btn" data-qty="-1" aria-label="Decrease quantity">−</button>
-                      <input class="qty-input" type="number" min="1" max="99" value="1" inputmode="numeric" aria-label="Quantity">
-                      <button type="button" class="qty-btn" data-qty="1" aria-label="Increase quantity">+</button>
-                    </div>
-                    <button type="button" class="btn btn-primary add-to-order">Add to order</button>
+              <button type="button" class="open-card" aria-label="Choose Sting Elite">
+                <span class="card-media is-photo">
+                  <img class="card-photo" src="assets/images/sting-elite.webp" width="800" height="1000" alt="MANTA Sting Elite racing goggles">
+                </span>
+              </button>
+              <div class="card-info">
+                <div class="card-summary">
+                  <h3>Sting Elite</h3>
+                  <p class="price">₱2,420</p>
+                  <div class="variants" role="group" aria-label="Sting Elite variants">
+                    <button type="button" data-variant="Variant 1" data-media="photo" data-full="assets/images/sting-elite.webp" aria-label="View Sting Elite variant 1" aria-pressed="true"><img src="assets/images/sting-elite-thumb.webp" width="320" height="320" alt="" decoding="async"></button>
+                    <button type="button" data-variant="Variant 2" data-media="photo" data-full="assets/images/sting-elite-v2.webp" aria-label="View Sting Elite variant 2" aria-pressed="false"><img src="assets/images/sting-elite-v2-thumb.webp" width="320" height="320" alt="" decoding="async"></button>
+                    <button type="button" data-variant="Variant 3" data-media="photo" data-full="assets/images/sting-elite-v3.webp" aria-label="View Sting Elite variant 3" aria-pressed="false"><img src="assets/images/sting-elite-v3-thumb.webp" width="320" height="320" alt="" decoding="async"></button>
+                    <button type="button" data-variant="Variant 4" data-media="photo" data-full="assets/images/sting-elite-v4.webp" aria-label="View Sting Elite variant 4" aria-pressed="false"><img src="assets/images/sting-elite-v4-thumb.webp" width="320" height="320" alt="" decoding="async"></button>
+                    <button type="button" data-variant="Variant 5" data-media="photo" data-full="assets/images/sting-elite-v5.webp" aria-label="View Sting Elite variant 5" aria-pressed="false"><img src="assets/images/sting-elite-v5-thumb.webp" width="320" height="320" alt="" decoding="async"></button>
+                    <button type="button" data-variant="Variant 6" data-media="photo" data-full="assets/images/sting-elite-v6.webp" aria-label="View Sting Elite variant 6" aria-pressed="false"><img src="assets/images/sting-elite-v6-thumb.webp" width="320" height="320" alt="" decoding="async"></button>
+                    <button type="button" data-variant="Variant 7" data-media="photo" data-full="assets/images/sting-elite-v7.webp" aria-label="View Sting Elite variant 7" aria-pressed="false"><img src="assets/images/sting-elite-v7-thumb.webp" width="320" height="320" alt="" decoding="async"></button>
                   </div>
-                  <a class="btn btn-ghost" href="https://www.facebook.com/MantaPhilippines" target="_blank" rel="noopener noreferrer">Visit our Page</a>
+                  <button type="button" class="select-btn">Select</button>
+                </div>
+                <div class="card-detail">
+                  <button type="button" class="close-card" aria-label="Close">×</button>
+                  <p class="eyebrow">Racing goggles</p>
+                  <p class="desc">Racing goggles built for the heat and the pace clock.</p>
+                  <p class="price-note">All variants</p>
+                  <div class="card-actions">
+                    <p class="coming-soon-note" hidden>This colour is coming soon.</p>
+                    <p class="size-error" hidden>Please choose a size.</p>
+                    <div class="add-row">
+                      <div class="qty">
+                        <button type="button" class="qty-btn" data-qty="-1" aria-label="Decrease quantity">−</button>
+                        <input class="qty-input" type="number" min="1" max="99" value="1" inputmode="numeric" aria-label="Quantity">
+                        <button type="button" class="qty-btn" data-qty="1" aria-label="Increase quantity">+</button>
+                      </div>
+                      <button type="button" class="btn btn-primary add-to-order">Add to order</button>
+                    </div>
+                  </div>
                 </div>
               </div>
             </article>
 
             <article class="card card-apex" id="apex" data-id="apex" data-name="Apex" data-price="1980">
-              <div class="card-media is-photo">
-                <img class="card-photo" src="assets/images/apex.webp" width="800" height="1000" alt="MANTA Apex Blue racing goggles">
-              </div>
-              <div class="card-body">
-                <p class="eyebrow">Racing goggles</p>
-                <h3>Apex</h3>
-                <p class="desc">Racing goggles with a sharp profile and a clear view of the lane.</p>
-                <p class="price">₱1,980 <span class="price-note">Blue available now. Gold and Pink coming soon.</span></p>
-                <div class="swatches" role="group" aria-label="Apex colours">
-                  <div class="swatch"><button type="button" data-variant="Blue" data-color="Blue" data-available="true" data-media="photo" data-full="assets/images/apex.webp" aria-label="View Apex Blue" aria-pressed="true"><img src="assets/images/apex-thumb.webp" width="320" height="320" alt="" decoding="async"></button><span class="swatch-name">Blue</span></div>
-                  <div class="swatch"><button type="button" data-variant="Gold" data-color="Gold" data-available="false" data-media="cutout" data-full="assets/images/apex-gold.webp" aria-label="View Apex Gold, coming soon" aria-pressed="false"><img src="assets/images/apex-gold-thumb.webp" width="320" height="320" alt="" decoding="async"><span class="soon-badge">Coming soon</span></button><span class="swatch-name">Gold</span></div>
-                  <div class="swatch"><button type="button" data-variant="Pink" data-color="Pink" data-available="false" data-media="cutout" data-full="assets/images/apex-pink.webp" aria-label="View Apex Pink, coming soon" aria-pressed="false"><img src="assets/images/apex-pink-thumb.webp" width="320" height="320" alt="" decoding="async"><span class="soon-badge">Coming soon</span></button><span class="swatch-name">Pink</span></div>
-                </div>
-                <div class="card-actions">
-                  <p class="coming-soon-note" hidden>This colour is coming soon.</p>
-                  <p class="size-error" hidden>Please choose a size.</p>
-                  <div class="add-row">
-                    <div class="qty">
-                      <button type="button" class="qty-btn" data-qty="-1" aria-label="Decrease quantity">−</button>
-                      <input class="qty-input" type="number" min="1" max="99" value="1" inputmode="numeric" aria-label="Quantity">
-                      <button type="button" class="qty-btn" data-qty="1" aria-label="Increase quantity">+</button>
-                    </div>
-                    <button type="button" class="btn btn-primary add-to-order">Add to order</button>
+              <button type="button" class="open-card" aria-label="Choose Apex">
+                <span class="card-media is-photo">
+                  <img class="card-photo" src="assets/images/apex.webp" width="800" height="1000" alt="MANTA Apex Blue racing goggles">
+                </span>
+              </button>
+              <div class="card-info">
+                <div class="card-summary">
+                  <h3>Apex</h3>
+                  <p class="price">₱1,980</p>
+                  <div class="swatches" role="group" aria-label="Apex colours">
+                    <div class="swatch"><button type="button" data-variant="Blue" data-color="Blue" data-available="true" data-media="photo" data-full="assets/images/apex.webp" aria-label="View Apex Blue" aria-pressed="true"><img src="assets/images/apex-thumb.webp" width="320" height="320" alt="" decoding="async"></button><span class="swatch-name">Blue</span></div>
+                    <div class="swatch"><button type="button" data-variant="Gold" data-color="Gold" data-available="false" data-media="cutout" data-full="assets/images/apex-gold.webp" aria-label="View Apex Gold, coming soon" aria-pressed="false"><img src="assets/images/apex-gold-thumb.webp" width="320" height="320" alt="" decoding="async"><span class="soon-badge">Coming soon</span></button><span class="swatch-name">Gold</span></div>
+                    <div class="swatch"><button type="button" data-variant="Pink" data-color="Pink" data-available="false" data-media="cutout" data-full="assets/images/apex-pink.webp" aria-label="View Apex Pink, coming soon" aria-pressed="false"><img src="assets/images/apex-pink-thumb.webp" width="320" height="320" alt="" decoding="async"><span class="soon-badge">Coming soon</span></button><span class="swatch-name">Pink</span></div>
                   </div>
-                  <a class="btn btn-ghost" href="https://www.facebook.com/MantaPhilippines" target="_blank" rel="noopener noreferrer">Visit our Page</a>
+                  <button type="button" class="select-btn">Select</button>
+                </div>
+                <div class="card-detail">
+                  <button type="button" class="close-card" aria-label="Close">×</button>
+                  <p class="eyebrow">Racing goggles</p>
+                  <p class="desc">Racing goggles with a sharp profile and a clear view of the lane.</p>
+                  <p class="price-note">Blue available now. Gold and Pink coming soon.</p>
+                  <div class="card-actions">
+                    <p class="coming-soon-note" hidden>This colour is coming soon.</p>
+                    <p class="size-error" hidden>Please choose a size.</p>
+                    <div class="add-row">
+                      <div class="qty">
+                        <button type="button" class="qty-btn" data-qty="-1" aria-label="Decrease quantity">−</button>
+                        <input class="qty-input" type="number" min="1" max="99" value="1" inputmode="numeric" aria-label="Quantity">
+                        <button type="button" class="qty-btn" data-qty="1" aria-label="Increase quantity">+</button>
+                      </div>
+                      <button type="button" class="btn btn-primary add-to-order">Add to order</button>
+                    </div>
+                  </div>
                 </div>
               </div>
             </article>
 
             <article class="card" id="hydro" data-id="hydro" data-name="Hydro" data-price="1650">
-              <div class="card-media is-photo">
-                <img class="card-photo" src="assets/images/hydro.webp" width="800" height="1000" alt="MANTA Hydro training goggles">
-              </div>
-              <div class="card-body">
-                <p class="eyebrow">Training goggles</p>
-                <h3>Hydro</h3>
-                <p class="desc">Everyday training goggles for laps and long sets.</p>
-                <p class="price">₱1,650</p>
-                <div class="variants" role="group" aria-label="Hydro variants">
-                <button type="button" data-variant="Variant 1" data-media="photo" data-full="assets/images/hydro.webp" aria-label="View Hydro variant 1" aria-pressed="true"><img src="assets/images/hydro-thumb.webp" width="320" height="320" alt="" decoding="async"></button>
-                <button type="button" data-variant="Variant 2" data-media="photo" data-full="assets/images/hydro-2.webp" aria-label="View Hydro variant 2" aria-pressed="false"><img src="assets/images/hydro-2-thumb.webp" width="320" height="320" alt="" decoding="async"></button>
-                <button type="button" data-variant="Variant 3" data-media="photo" data-full="assets/images/hydro-3.webp" aria-label="View Hydro variant 3" aria-pressed="false"><img src="assets/images/hydro-3-thumb.webp" width="320" height="320" alt="" decoding="async"></button>
-                <button type="button" data-variant="Variant 4" data-media="photo" data-full="assets/images/hydro-4.webp" aria-label="View Hydro variant 4" aria-pressed="false"><img src="assets/images/hydro-4-thumb.webp" width="320" height="320" alt="" decoding="async"></button>
-                </div>
-                <div class="card-actions">
-                  <p class="coming-soon-note" hidden>This colour is coming soon.</p>
-                  <p class="size-error" hidden>Please choose a size.</p>
-                  <div class="add-row">
-                    <div class="qty">
-                      <button type="button" class="qty-btn" data-qty="-1" aria-label="Decrease quantity">−</button>
-                      <input class="qty-input" type="number" min="1" max="99" value="1" inputmode="numeric" aria-label="Quantity">
-                      <button type="button" class="qty-btn" data-qty="1" aria-label="Increase quantity">+</button>
-                    </div>
-                    <button type="button" class="btn btn-primary add-to-order">Add to order</button>
+              <button type="button" class="open-card" aria-label="Choose Hydro">
+                <span class="card-media is-photo">
+                  <img class="card-photo" src="assets/images/hydro.webp" width="800" height="1000" alt="MANTA Hydro White">
+                </span>
+              </button>
+              <div class="card-info">
+                <div class="card-summary">
+                  <h3>Hydro</h3>
+                  <p class="price">₱1,650</p>
+                  <div class="swatches" role="group" aria-label="Hydro colours">
+                    <div class="swatch"><button type="button" data-variant="White" data-color="White" data-media="photo" data-full="assets/images/hydro.webp" aria-label="View Hydro White" aria-pressed="true"><img src="assets/images/hydro-thumb.webp" width="320" height="320" alt="" decoding="async"></button><span class="swatch-name">White</span></div>
+                    <div class="swatch"><button type="button" data-variant="Purple" data-color="Purple" data-media="photo" data-full="assets/images/hydro-2.webp" aria-label="View Hydro Purple" aria-pressed="false"><img src="assets/images/hydro-2-thumb.webp" width="320" height="320" alt="" decoding="async"></button><span class="swatch-name">Purple</span></div>
+                    <div class="swatch"><button type="button" data-variant="Magenta" data-color="Magenta" data-media="photo" data-full="assets/images/hydro-3.webp" aria-label="View Hydro Magenta" aria-pressed="false"><img src="assets/images/hydro-3-thumb.webp" width="320" height="320" alt="" decoding="async"></button><span class="swatch-name">Magenta</span></div>
+                    <div class="swatch"><button type="button" data-variant="Blue" data-color="Blue" data-media="photo" data-full="assets/images/hydro-4.webp" aria-label="View Hydro Blue" aria-pressed="false"><img src="assets/images/hydro-4-thumb.webp" width="320" height="320" alt="" decoding="async"></button><span class="swatch-name">Blue</span></div>
                   </div>
-                  <a class="btn btn-ghost" href="https://www.facebook.com/MantaPhilippines" target="_blank" rel="noopener noreferrer">Visit our Page</a>
+                  <button type="button" class="select-btn">Select</button>
+                </div>
+                <div class="card-detail">
+                  <button type="button" class="close-card" aria-label="Close">×</button>
+                  <p class="eyebrow">Training goggles</p>
+                  <p class="desc">Everyday training goggles for laps and long sets.</p>
+                  <div class="card-actions">
+                    <p class="coming-soon-note" hidden>This colour is coming soon.</p>
+                    <p class="size-error" hidden>Please choose a size.</p>
+                    <div class="add-row">
+                      <div class="qty">
+                        <button type="button" class="qty-btn" data-qty="-1" aria-label="Decrease quantity">−</button>
+                        <input class="qty-input" type="number" min="1" max="99" value="1" inputmode="numeric" aria-label="Quantity">
+                        <button type="button" class="qty-btn" data-qty="1" aria-label="Increase quantity">+</button>
+                      </div>
+                      <button type="button" class="btn btn-primary add-to-order">Add to order</button>
+                    </div>
+                  </div>
                 </div>
               </div>
             </article>
@@ -187,73 +199,87 @@
         </div>
 
         <div class="group" id="training">
-          <h3 class="group-title">Training gear</h3>
-          <div class="grid grid-3">
+          <h2 class="group-title">Training gear</h2>
+          <div class="grid">
 
             <article class="card" id="thruster-fins" data-id="thruster-fins" data-name="Thruster Fins" data-price="2800">
-              <div class="card-media is-photo">
-                <img class="card-photo" src="assets/images/thruster-fins.webp" width="800" height="1000" alt="MANTA Thruster Fins on the pool deck">
-              </div>
-              <div class="card-body">
-                <p class="eyebrow">Training fins</p>
-                <h3>Thruster Fins</h3>
-                <p class="desc">Short training fins for kick sets and speed work.</p>
-                <p class="price">₱2,800</p>
-                <div class="variants" role="group" aria-label="Thruster Fins photos">
-                <button type="button" data-variant="" data-media="photo" data-full="assets/images/thruster-fins.webp" aria-label="View Thruster Fins on the pool deck" aria-pressed="true"><img src="assets/images/thruster-fins-thumb.webp" width="320" height="320" alt="" decoding="async"></button>
-                <button type="button" data-variant="" data-media="photo" data-full="assets/images/thruster-fins-bag.webp" aria-label="View Thruster Fins with the MANTA bag" aria-pressed="false"><img src="assets/images/thruster-fins-bag-thumb.webp" width="320" height="320" alt="" decoding="async"></button>
-                </div>
-                <p class="picker-label">Size <span class="req">required</span></p>
-                <div class="size-picker" role="group" aria-label="Thruster Fins size">
-                  <button type="button" data-size="EU 36-37" aria-pressed="false">EU 36-37</button>
-                  <button type="button" data-size="EU 38-39" aria-pressed="false">EU 38-39</button>
-                  <button type="button" data-size="EU 40-41" aria-pressed="false">EU 40-41</button>
-                  <button type="button" data-size="EU 42-43" aria-pressed="false">EU 42-43</button>
-                </div>
-                <div class="card-actions">
-                  <p class="coming-soon-note" hidden>This colour is coming soon.</p>
-                  <p class="size-error" hidden>Please choose a size.</p>
-                  <div class="add-row">
-                    <div class="qty">
-                      <button type="button" class="qty-btn" data-qty="-1" aria-label="Decrease quantity">−</button>
-                      <input class="qty-input" type="number" min="1" max="99" value="1" inputmode="numeric" aria-label="Quantity">
-                      <button type="button" class="qty-btn" data-qty="1" aria-label="Increase quantity">+</button>
-                    </div>
-                    <button type="button" class="btn btn-primary add-to-order">Add to order</button>
+              <button type="button" class="open-card" aria-label="Choose Thruster Fins">
+                <span class="card-media is-photo">
+                  <img class="card-photo" src="assets/images/thruster-fins.webp" width="800" height="1000" alt="MANTA Thruster Fins on the pool deck">
+                </span>
+              </button>
+              <div class="card-info">
+                <div class="card-summary">
+                  <h3>Thruster Fins</h3>
+                  <p class="price">₱2,800</p>
+                  <div class="variants" role="group" aria-label="Thruster Fins photos">
+                    <button type="button" data-variant="" data-media="photo" data-full="assets/images/thruster-fins.webp" aria-label="View Thruster Fins on the pool deck" aria-pressed="true"><img src="assets/images/thruster-fins-thumb.webp" width="320" height="320" alt="" decoding="async"></button>
+                    <button type="button" data-variant="" data-media="photo" data-full="assets/images/thruster-fins-bag.webp" aria-label="View Thruster Fins with the MANTA bag" aria-pressed="false"><img src="assets/images/thruster-fins-bag-thumb.webp" width="320" height="320" alt="" decoding="async"></button>
                   </div>
-                  <a class="btn btn-ghost" href="https://www.facebook.com/MantaPhilippines" target="_blank" rel="noopener noreferrer">Visit our Page</a>
+                  <button type="button" class="select-btn">Select size</button>
+                </div>
+                <div class="card-detail">
+                  <button type="button" class="close-card" aria-label="Close">×</button>
+                  <p class="eyebrow">Training fins</p>
+                  <p class="desc">Short training fins for kick sets and speed work.</p>
+                  <p class="picker-label">Size <span class="req">required</span></p>
+                  <div class="size-picker" role="group" aria-label="Thruster Fins size">
+                    <button type="button" data-size="EU 36-37" aria-pressed="false">EU 36-37</button>
+                    <button type="button" data-size="EU 38-39" aria-pressed="false">EU 38-39</button>
+                    <button type="button" data-size="EU 40-41" aria-pressed="false">EU 40-41</button>
+                    <button type="button" data-size="EU 42-43" aria-pressed="false">EU 42-43</button>
+                  </div>
+                  <div class="card-actions">
+                    <p class="coming-soon-note" hidden>This colour is coming soon.</p>
+                    <p class="size-error" hidden>Please choose a size.</p>
+                    <div class="add-row">
+                      <div class="qty">
+                        <button type="button" class="qty-btn" data-qty="-1" aria-label="Decrease quantity">−</button>
+                        <input class="qty-input" type="number" min="1" max="99" value="1" inputmode="numeric" aria-label="Quantity">
+                        <button type="button" class="qty-btn" data-qty="1" aria-label="Increase quantity">+</button>
+                      </div>
+                      <button type="button" class="btn btn-primary add-to-order">Add to order</button>
+                    </div>
+                  </div>
                 </div>
               </div>
             </article>
 
             <article class="card" id="stryder" data-id="stryder" data-name="Stryder Hand Paddles" data-price="1250">
-              <div class="card-media">
-                <img class="card-photo" src="assets/images/stryde-v5.webp" width="900" height="900" alt="MANTA Stryder hand paddles, Orange, XX-Small" decoding="async">
-              </div>
-              <div class="card-body">
-                <p class="eyebrow">Hand paddles</p>
-                <h3>Stryder</h3>
-                <p class="desc">Hand paddles for stroke work, with size matched to colour.</p>
-                <p class="price">₱1,250</p>
-                <div class="swatches" role="group" aria-label="Stryder colour and size">
-                  <div class="swatch"><button type="button" data-variant="Orange — XX-Small" data-color="Orange" data-size="XX-Small" data-media="cutout" data-full="assets/images/stryde-v5.webp" aria-label="Orange, XX-Small" aria-pressed="true"><img src="assets/images/stryde-v5-thumb.webp" width="320" height="320" alt="" decoding="async"></button><span class="swatch-name">Orange<br>XX-Small</span></div>
-                  <div class="swatch"><button type="button" data-variant="Lime Green — X-Small" data-color="Lime Green" data-size="X-Small" data-media="cutout" data-full="assets/images/stryde-v1.webp" aria-label="Lime Green, X-Small" aria-pressed="false"><img src="assets/images/stryde-v1-thumb.webp" width="320" height="320" alt="" decoding="async"></button><span class="swatch-name">Lime Green<br>X-Small</span></div>
-                  <div class="swatch"><button type="button" data-variant="Green — Small" data-color="Green" data-size="Small" data-media="cutout" data-full="assets/images/stryde-v2.webp" aria-label="Green, Small" aria-pressed="false"><img src="assets/images/stryde-v2-thumb.webp" width="320" height="320" alt="" decoding="async"></button><span class="swatch-name">Green<br>Small</span></div>
-                  <div class="swatch"><button type="button" data-variant="Red — Medium" data-color="Red" data-size="Medium" data-media="cutout" data-full="assets/images/stryde-v3.webp" aria-label="Red, Medium" aria-pressed="false"><img src="assets/images/stryde-v3-thumb.webp" width="320" height="320" alt="" decoding="async"></button><span class="swatch-name">Red<br>Medium</span></div>
-                  <div class="swatch"><button type="button" data-variant="Blue — X-Large" data-color="Blue" data-size="X-Large" data-media="cutout" data-full="assets/images/stryde.webp" aria-label="Blue, X-Large" aria-pressed="false"><img src="assets/images/stryde-thumb.webp" width="320" height="320" alt="" decoding="async"></button><span class="swatch-name">Blue<br>X-Large</span></div>
-                </div>
-                <div class="card-actions">
-                  <p class="coming-soon-note" hidden>This colour is coming soon.</p>
-                  <p class="size-error" hidden>Please choose a size.</p>
-                  <div class="add-row">
-                    <div class="qty">
-                      <button type="button" class="qty-btn" data-qty="-1" aria-label="Decrease quantity">−</button>
-                      <input class="qty-input" type="number" min="1" max="99" value="1" inputmode="numeric" aria-label="Quantity">
-                      <button type="button" class="qty-btn" data-qty="1" aria-label="Increase quantity">+</button>
-                    </div>
-                    <button type="button" class="btn btn-primary add-to-order">Add to order</button>
+              <button type="button" class="open-card" aria-label="Choose Stryder">
+                <span class="card-media">
+                  <img class="card-photo" src="assets/images/stryde-v5.webp" width="900" height="900" alt="MANTA Stryder hand paddles, Orange, XX-Small">
+                </span>
+              </button>
+              <div class="card-info">
+                <div class="card-summary">
+                  <h3>Stryder</h3>
+                  <p class="price">₱1,250</p>
+                  <div class="swatches" role="group" aria-label="Stryder colour and size">
+                    <div class="swatch"><button type="button" data-variant="Orange — XX-Small" data-color="Orange" data-size="XX-Small" data-media="cutout" data-full="assets/images/stryde-v5.webp" aria-label="Orange, XX-Small" aria-pressed="true"><img src="assets/images/stryde-v5-thumb.webp" width="320" height="320" alt="" decoding="async"></button><span class="swatch-name">Orange<br>XX-Small</span></div>
+                    <div class="swatch"><button type="button" data-variant="Lime Green — X-Small" data-color="Lime Green" data-size="X-Small" data-media="cutout" data-full="assets/images/stryde-v1.webp" aria-label="Lime Green, X-Small" aria-pressed="false"><img src="assets/images/stryde-v1-thumb.webp" width="320" height="320" alt="" decoding="async"></button><span class="swatch-name">Lime Green<br>X-Small</span></div>
+                    <div class="swatch"><button type="button" data-variant="Green — Small" data-color="Green" data-size="Small" data-media="cutout" data-full="assets/images/stryde-v2.webp" aria-label="Green, Small" aria-pressed="false"><img src="assets/images/stryde-v2-thumb.webp" width="320" height="320" alt="" decoding="async"></button><span class="swatch-name">Green<br>Small</span></div>
+                    <div class="swatch"><button type="button" data-variant="Red — Medium" data-color="Red" data-size="Medium" data-media="cutout" data-full="assets/images/stryde-v3.webp" aria-label="Red, Medium" aria-pressed="false"><img src="assets/images/stryde-v3-thumb.webp" width="320" height="320" alt="" decoding="async"></button><span class="swatch-name">Red<br>Medium</span></div>
+                    <div class="swatch"><button type="button" data-variant="Blue — X-Large" data-color="Blue" data-size="X-Large" data-media="cutout" data-full="assets/images/stryde.webp" aria-label="Blue, X-Large" aria-pressed="false"><img src="assets/images/stryde-thumb.webp" width="320" height="320" alt="" decoding="async"></button><span class="swatch-name">Blue<br>X-Large</span></div>
                   </div>
-                  <a class="btn btn-ghost" href="https://www.facebook.com/MantaPhilippines" target="_blank" rel="noopener noreferrer">Visit our Page</a>
+                  <button type="button" class="select-btn">Select</button>
+                </div>
+                <div class="card-detail">
+                  <button type="button" class="close-card" aria-label="Close">×</button>
+                  <p class="eyebrow">Hand paddles</p>
+                  <p class="desc">Hand paddles for stroke work, with size matched to colour.</p>
+                  <div class="card-actions">
+                    <p class="coming-soon-note" hidden>This colour is coming soon.</p>
+                    <p class="size-error" hidden>Please choose a size.</p>
+                    <div class="add-row">
+                      <div class="qty">
+                        <button type="button" class="qty-btn" data-qty="-1" aria-label="Decrease quantity">−</button>
+                        <input class="qty-input" type="number" min="1" max="99" value="1" inputmode="numeric" aria-label="Quantity">
+                        <button type="button" class="qty-btn" data-qty="1" aria-label="Increase quantity">+</button>
+                      </div>
+                      <button type="button" class="btn btn-primary add-to-order">Add to order</button>
+                    </div>
+                  </div>
                 </div>
               </div>
             </article>
@@ -262,69 +288,83 @@
         </div>
 
         <div class="group" id="caps">
-          <h3 class="group-title">Caps</h3>
-          <div class="grid grid-3">
+          <h2 class="group-title">Caps</h2>
+          <div class="grid">
 
             <article class="card" id="glide" data-id="glide" data-name="Glide 3D Dome Cap" data-price="1250">
-              <div class="card-media is-photo">
-                <img class="card-photo" src="assets/images/glide.webp" width="800" height="1000" alt="MANTA Glide 3D Dome Cap">
-              </div>
-              <div class="card-body">
-                <p class="eyebrow">3D dome cap</p>
-                <h3>Glide 3D Dome Cap</h3>
-                <p class="desc">A 3D dome silicone cap with a close, comfortable fit.</p>
-                <p class="price">₱1,250</p>
-                <div class="variants" role="group" aria-label="Glide 3D Dome Cap variants">
-                <button type="button" data-variant="Variant 1" data-media="photo" data-full="assets/images/glide.webp" aria-label="View Glide 3D Dome Cap variant 1" aria-pressed="true"><img src="assets/images/glide-thumb.webp" width="320" height="320" alt="" decoding="async"></button>
-                <button type="button" data-variant="Variant 2" data-media="cutout" data-full="assets/images/glide-v2.webp" aria-label="View Glide 3D Dome Cap variant 2" aria-pressed="false"><img src="assets/images/glide-v2-thumb.webp" width="320" height="320" alt="" decoding="async"></button>
-                <button type="button" data-variant="Variant 3" data-media="cutout" data-full="assets/images/glide-v3.webp" aria-label="View Glide 3D Dome Cap variant 3" aria-pressed="false"><img src="assets/images/glide-v3-thumb.webp" width="320" height="320" alt="" decoding="async"></button>
-                <button type="button" data-variant="Variant 4" data-media="cutout" data-full="assets/images/glide-v4.webp" aria-label="View Glide 3D Dome Cap variant 4" aria-pressed="false"><img src="assets/images/glide-v4-thumb.webp" width="320" height="320" alt="" decoding="async"></button>
-                </div>
-                <div class="card-actions">
-                  <p class="coming-soon-note" hidden>This colour is coming soon.</p>
-                  <p class="size-error" hidden>Please choose a size.</p>
-                  <div class="add-row">
-                    <div class="qty">
-                      <button type="button" class="qty-btn" data-qty="-1" aria-label="Decrease quantity">−</button>
-                      <input class="qty-input" type="number" min="1" max="99" value="1" inputmode="numeric" aria-label="Quantity">
-                      <button type="button" class="qty-btn" data-qty="1" aria-label="Increase quantity">+</button>
-                    </div>
-                    <button type="button" class="btn btn-primary add-to-order">Add to order</button>
+              <button type="button" class="open-card" aria-label="Choose Glide 3D Dome Cap">
+                <span class="card-media is-photo">
+                  <img class="card-photo" src="assets/images/glide.webp" width="800" height="1000" alt="MANTA Glide 3D Dome Cap">
+                </span>
+              </button>
+              <div class="card-info">
+                <div class="card-summary">
+                  <h3>Glide 3D Dome Cap</h3>
+                  <p class="price">₱1,250</p>
+                  <div class="variants" role="group" aria-label="Glide 3D Dome Cap variants">
+                    <button type="button" data-variant="Variant 1" data-media="photo" data-full="assets/images/glide.webp" aria-label="View Glide 3D Dome Cap variant 1" aria-pressed="true"><img src="assets/images/glide-thumb.webp" width="320" height="320" alt="" decoding="async"></button>
+                    <button type="button" data-variant="Variant 2" data-media="cutout" data-full="assets/images/glide-v2.webp" aria-label="View Glide 3D Dome Cap variant 2" aria-pressed="false"><img src="assets/images/glide-v2-thumb.webp" width="320" height="320" alt="" decoding="async"></button>
+                    <button type="button" data-variant="Variant 3" data-media="cutout" data-full="assets/images/glide-v3.webp" aria-label="View Glide 3D Dome Cap variant 3" aria-pressed="false"><img src="assets/images/glide-v3-thumb.webp" width="320" height="320" alt="" decoding="async"></button>
+                    <button type="button" data-variant="Variant 4" data-media="cutout" data-full="assets/images/glide-v4.webp" aria-label="View Glide 3D Dome Cap variant 4" aria-pressed="false"><img src="assets/images/glide-v4-thumb.webp" width="320" height="320" alt="" decoding="async"></button>
                   </div>
-                  <a class="btn btn-ghost" href="https://www.facebook.com/MantaPhilippines" target="_blank" rel="noopener noreferrer">Visit our Page</a>
+                  <button type="button" class="select-btn">Select</button>
+                </div>
+                <div class="card-detail">
+                  <button type="button" class="close-card" aria-label="Close">×</button>
+                  <p class="eyebrow">3D dome cap</p>
+                  <p class="desc">A 3D dome silicone cap with a close, comfortable fit.</p>
+                  <div class="card-actions">
+                    <p class="coming-soon-note" hidden>This colour is coming soon.</p>
+                    <p class="size-error" hidden>Please choose a size.</p>
+                    <div class="add-row">
+                      <div class="qty">
+                        <button type="button" class="qty-btn" data-qty="-1" aria-label="Decrease quantity">−</button>
+                        <input class="qty-input" type="number" min="1" max="99" value="1" inputmode="numeric" aria-label="Quantity">
+                        <button type="button" class="qty-btn" data-qty="1" aria-label="Increase quantity">+</button>
+                      </div>
+                      <button type="button" class="btn btn-primary add-to-order">Add to order</button>
+                    </div>
+                  </div>
                 </div>
               </div>
             </article>
 
             <article class="card" id="printed-caps" data-id="printed-caps" data-name="Printed Silicone Cap" data-price="750">
-              <div class="card-media is-photo">
-                <img class="card-photo" src="assets/images/printed-caps.webp" width="800" height="1000" alt="MANTA Blue Wave printed silicone cap">
-              </div>
-              <div class="card-body">
-                <p class="eyebrow">Printed silicone cap</p>
-                <h3>Printed Silicone Cap</h3>
-                <p class="desc">Printed silicone caps in official MANTA designs.</p>
-                <p class="price">₱750</p>
-                <div class="prints" role="group" aria-label="Printed silicone cap designs">
-              <div class="print-item"><button type="button" data-variant="Blue Wave" data-media="photo" data-full="assets/images/printed-caps.webp" aria-label="View Blue Wave printed cap" aria-pressed="true"><img src="assets/images/printed-caps-thumb.webp" width="320" height="320" alt="" decoding="async"></button><span class="print-name">Blue Wave</span></div>
-              <div class="print-item"><button type="button" data-variant="Wake Swim Repeat" data-media="photo" data-full="assets/images/printed-v2.webp" aria-label="View Wake Swim Repeat printed cap" aria-pressed="false"><img src="assets/images/printed-v2-thumb.webp" width="320" height="320" alt="" decoding="async"></button><span class="print-name">Wake Swim Repeat</span></div>
-              <div class="print-item"><button type="button" data-variant="Shark" data-media="photo" data-full="assets/images/printed-v3.webp" aria-label="View Shark printed cap" aria-pressed="false"><img src="assets/images/printed-v3-thumb.webp" width="320" height="320" alt="" decoding="async"></button><span class="print-name">Shark</span></div>
-              <div class="print-item"><button type="button" data-variant="Pink Swim" data-media="cutout" data-full="assets/images/printed-v4.webp" aria-label="View Pink Swim printed cap" aria-pressed="false"><img src="assets/images/printed-v4-thumb.webp" width="320" height="320" alt="" decoding="async"></button><span class="print-name">Pink Swim</span></div>
-              <div class="print-item"><button type="button" data-variant="Geometric Swim" data-media="photo" data-full="assets/images/printed-v5.webp" aria-label="View Geometric Swim printed cap" aria-pressed="false"><img src="assets/images/printed-v5-thumb.webp" width="320" height="320" alt="" decoding="async"></button><span class="print-name">Geometric Swim</span></div>
-              <div class="print-item"><button type="button" data-variant="Aurora Purple" data-media="photo" data-full="assets/images/printed-v6.webp" aria-label="View Aurora Purple printed cap" aria-pressed="false"><img src="assets/images/printed-v6-thumb.webp" width="320" height="320" alt="" decoding="async"></button><span class="print-name">Aurora Purple</span></div>
-                </div>
-                <div class="card-actions">
-                  <p class="coming-soon-note" hidden>This colour is coming soon.</p>
-                  <p class="size-error" hidden>Please choose a size.</p>
-                  <div class="add-row">
-                    <div class="qty">
-                      <button type="button" class="qty-btn" data-qty="-1" aria-label="Decrease quantity">−</button>
-                      <input class="qty-input" type="number" min="1" max="99" value="1" inputmode="numeric" aria-label="Quantity">
-                      <button type="button" class="qty-btn" data-qty="1" aria-label="Increase quantity">+</button>
-                    </div>
-                    <button type="button" class="btn btn-primary add-to-order">Add to order</button>
+              <button type="button" class="open-card" aria-label="Choose Printed Silicone Cap">
+                <span class="card-media is-photo">
+                  <img class="card-photo" src="assets/images/printed-caps.webp" width="800" height="1000" alt="MANTA Blue Wave printed silicone cap">
+                </span>
+              </button>
+              <div class="card-info">
+                <div class="card-summary">
+                  <h3>Printed Silicone Cap</h3>
+                  <p class="price">₱750</p>
+                  <div class="prints" role="group" aria-label="Printed silicone cap designs">
+                    <div class="print-item"><button type="button" data-variant="Blue Wave" data-media="photo" data-full="assets/images/printed-caps.webp" aria-label="View Blue Wave printed cap" aria-pressed="true"><img src="assets/images/printed-caps-thumb.webp" width="320" height="320" alt="" decoding="async"></button><span class="print-name">Blue Wave</span></div>
+                    <div class="print-item"><button type="button" data-variant="Wake Swim Repeat" data-media="photo" data-full="assets/images/printed-v2.webp" aria-label="View Wake Swim Repeat printed cap" aria-pressed="false"><img src="assets/images/printed-v2-thumb.webp" width="320" height="320" alt="" decoding="async"></button><span class="print-name">Wake Swim Repeat</span></div>
+                    <div class="print-item"><button type="button" data-variant="Shark" data-media="photo" data-full="assets/images/printed-v3.webp" aria-label="View Shark printed cap" aria-pressed="false"><img src="assets/images/printed-v3-thumb.webp" width="320" height="320" alt="" decoding="async"></button><span class="print-name">Shark</span></div>
+                    <div class="print-item"><button type="button" data-variant="Pink Swim" data-media="cutout" data-full="assets/images/printed-v4.webp" aria-label="View Pink Swim printed cap" aria-pressed="false"><img src="assets/images/printed-v4-thumb.webp" width="320" height="320" alt="" decoding="async"></button><span class="print-name">Pink Swim</span></div>
+                    <div class="print-item"><button type="button" data-variant="Geometric Swim" data-media="photo" data-full="assets/images/printed-v5.webp" aria-label="View Geometric Swim printed cap" aria-pressed="false"><img src="assets/images/printed-v5-thumb.webp" width="320" height="320" alt="" decoding="async"></button><span class="print-name">Geometric Swim</span></div>
+                    <div class="print-item"><button type="button" data-variant="Aurora Purple" data-media="photo" data-full="assets/images/printed-v6.webp" aria-label="View Aurora Purple printed cap" aria-pressed="false"><img src="assets/images/printed-v6-thumb.webp" width="320" height="320" alt="" decoding="async"></button><span class="print-name">Aurora Purple</span></div>
                   </div>
-                  <a class="btn btn-ghost" href="https://www.facebook.com/MantaPhilippines" target="_blank" rel="noopener noreferrer">Visit our Page</a>
+                  <button type="button" class="select-btn">Select</button>
+                </div>
+                <div class="card-detail">
+                  <button type="button" class="close-card" aria-label="Close">×</button>
+                  <p class="eyebrow">Printed silicone cap</p>
+                  <p class="desc">Printed silicone caps in official MANTA designs.</p>
+                  <div class="card-actions">
+                    <p class="coming-soon-note" hidden>This colour is coming soon.</p>
+                    <p class="size-error" hidden>Please choose a size.</p>
+                    <div class="add-row">
+                      <div class="qty">
+                        <button type="button" class="qty-btn" data-qty="-1" aria-label="Decrease quantity">−</button>
+                        <input class="qty-input" type="number" min="1" max="99" value="1" inputmode="numeric" aria-label="Quantity">
+                        <button type="button" class="qty-btn" data-qty="1" aria-label="Increase quantity">+</button>
+                      </div>
+                      <button type="button" class="btn btn-primary add-to-order">Add to order</button>
+                    </div>
+                  </div>
                 </div>
               </div>
             </article>
@@ -334,11 +374,9 @@
       </div>
     </section>
 
-    <section class="gallery-section" id="gallery" aria-label="Product gallery">
+    <section class="gallery-section" id="gallery" aria-label="From the pool deck">
       <div class="wrap">
-        <p class="eyebrow">On deck</p>
-        <h2 class="section-title">In the water</h2>
-        <p class="section-intro">A look at MANTA gear in the lane and on the pool deck.</p>
+        <h2 class="group-title">From the pool deck</h2>
         <div class="gallery-grid">
           <figure><img src="assets/images/gallery-goggles-block.webp" width="960" height="1200" alt="A set of MANTA racing goggles on starting block 4"></figure>
           <figure><img src="assets/images/gallery-goggles-heart.webp" width="900" height="1200" alt="MANTA racing goggles arranged on a wet starting block"></figure>
@@ -350,41 +388,16 @@
       </div>
     </section>
 
-    <section class="how" id="how-to-order">
-      <div class="wrap">
-        <p class="eyebrow">Ordering</p>
-        <h2 class="section-title">How to order</h2>
-        <p class="section-intro">Add items to your order, send it to us, and we confirm payment and shipping. No payment is taken on this site.</p>
-        <ol class="steps">
-          <li>
-            <span class="step-num">01</span>
-            <h3>Browse and add</h3>
-            <p>Look through the catalogue, choose a variant or design when there is one, set a quantity, and add it to your order.</p>
-          </li>
-          <li>
-            <span class="step-num">02</span>
-            <h3>Send your order</h3>
-            <p>Open your order, enter your name, city or province, and contact number, then send it in Messenger or by email to mantasports.ph@gmail.com.</p>
-          </li>
-          <li>
-            <span class="step-num">03</span>
-            <h3>We confirm and ship</h3>
-            <p>Payment and shipping are confirmed by our team in Messenger. We ship nationwide.</p>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <section class="dist" id="distributors">
-      <div class="wrap">
-        <p class="eyebrow">Partnerships</p>
-        <div class="accent-bar" aria-hidden="true"></div>
-        <h2 class="section-title">Become a distributor</h2>
-        <p>MANTA is looking for distributors nationwide — shops, clubs and partners ready to put our gear in more lanes. Message the MANTA Facebook Page or email <a class="email" href="mailto:mantasports.ph@gmail.com">mantasports.ph@gmail.com</a>.</p>
-        <p class="wholesale">Wholesale price for distributors: get 40% off when you order ₱20,000 worth of products.</p>
-        <div class="actions" style="margin-top:1.4rem">
-          <a class="btn btn-primary" href="https://m.me/MantaPhilippines?text=Hi%20MANTA%2C%20I%27m%20interested%20in%20becoming%20a%20distributor." target="_blank" rel="noopener noreferrer"><svg class="fb-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-5 2.2-5 5v3H6v4h3v8h4v-8h3.2l.8-4H13V9c0-.6.4-1 1-1z"/></svg> Order on Facebook</a>
-          <a class="btn btn-ghost" href="https://www.facebook.com/MantaPhilippines" target="_blank" rel="noopener noreferrer">Visit our Page</a>
+    <section class="notes" id="how-to-order">
+      <div class="wrap notes-grid">
+        <div>
+          <h2>How to order</h2>
+          <p>Add items to your order, then send it in Messenger or by email. Payment and shipping are confirmed by our team in Messenger. No payment is taken on this site. Ships nationwide.</p>
+        </div>
+        <div id="distributors">
+          <h2>Distributors</h2>
+          <p>MANTA is looking for distributors nationwide. Wholesale price for distributors: get 40% off when you order ₱20,000 worth of products.</p>
+          <p><a href="mailto:mantasports.ph@gmail.com">mantasports.ph@gmail.com</a></p>
         </div>
       </div>
     </section>
@@ -392,23 +405,21 @@
 
   <footer class="site-footer">
     <div class="wrap">
-      <div class="footer-grid">
-        <div>
-          <a class="logo" href="#top"><img src="assets/images/logo-white.png" width="480" height="213" alt="MANTA"></a>
-          <p>MANTA PH — performance swimming equipment. Add items to your order and send it in Messenger or by email. Payment and shipping are confirmed by our team in Messenger. We ship nationwide.</p>
-        </div>
-        <div class="footer-links">
-          <a href="https://www.facebook.com/MantaPhilippines" target="_blank" rel="noopener noreferrer"><svg class="fb-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-5 2.2-5 5v3H6v4h3v8h4v-8h3.2l.8-4H13V9c0-.6.4-1 1-1z"/></svg> Facebook Page — Manta PH</a>
-          <a href="https://m.me/MantaPhilippines?text=Hi%20MANTA%2C%20I%27d%20like%20to%20place%20an%20order." target="_blank" rel="noopener noreferrer"><svg class="fb-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-5 2.2-5 5v3H6v4h3v8h4v-8h3.2l.8-4H13V9c0-.6.4-1 1-1z"/></svg> Order on Messenger</a>
-          <a href="mailto:mantasports.ph@gmail.com">mantasports.ph@gmail.com</a>
-          <a href="#catalogue">Catalogue</a>
-          <a href="#how-to-order">How to order</a>
-          <a href="#distributors">Distributors</a>
-        </div>
+      <a class="logo" href="#top"><img src="assets/images/logo-white.png" width="480" height="213" alt="MANTA"></a>
+      <p class="tagline">Made for the water.</p>
+      <div class="footer-links">
+        <a href="https://m.me/MantaPhilippines?text=Hi%20MANTA%2C%20I%27d%20like%20to%20place%20an%20order." target="_blank" rel="noopener noreferrer">Order on Messenger</a>
+        <a href="https://www.facebook.com/MantaPhilippines" target="_blank" rel="noopener noreferrer">Facebook Page</a>
+        <a href="mailto:mantasports.ph@gmail.com">mantasports.ph@gmail.com</a>
+        <a href="#catalogue">Catalogue</a>
+        <a href="#how-to-order">How to order</a>
+        <a href="#distributors">Distributors</a>
       </div>
-      <p class="legal">© 2026 MANTA PH. All product photos and the MANTA logo are the property of MANTA. Prices shown are as approved for this catalogue. Draft catalogue site — not indexed.</p>
+      <p class="legal">© 2026 MANTA PH. Prices shown are as approved for this catalogue. Draft catalogue site — not indexed.</p>
     </div>
   </footer>
+
+  <div class="sheet-backdrop" id="sheet-backdrop" hidden></div>
 
   <div class="drawer-backdrop" id="drawer-backdrop"></div>
   <aside class="order-drawer" id="order-drawer" role="dialog" aria-modal="true" aria-labelledby="order-drawer-title">
@@ -435,24 +446,107 @@
       <p class="form-error" id="form-error" hidden></p>
       <p class="pay-note">Payment and shipping are confirmed by our team in Messenger. No payment is taken on this site.</p>
       <div class="drawer-actions">
-        <button type="button" class="btn btn-primary" id="send-messenger"><svg class="fb-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-5 2.2-5 5v3H6v4h3v8h4v-8h3.2l.8-4H13V9c0-.6.4-1 1-1z"/></svg> Send order in Messenger</button>
+        <button type="button" class="btn btn-primary" id="send-messenger">Send order in Messenger</button>
         <button type="button" class="btn btn-ghost" id="send-email">Send order by email</button>
       </div>
     </div>
   </aside>
   <div class="toast" id="cart-toast" role="status" aria-live="polite"></div>
 
-
+  <script src="assets/cart.js"></script>
   <script>
     (function () {
+      var backdrop = document.getElementById("sheet-backdrop");
       var nav = document.getElementById("nav-open");
-      document.querySelectorAll(".site-nav a, .js-open-cart").forEach(function (link) {
-        link.addEventListener("click", function () {
-          if (nav) nav.checked = false;
+      var lastFocus = null;
+
+      function closeNav() {
+        if (nav) nav.checked = false;
+      }
+
+      function closeSheet() {
+        var open = document.querySelector(".card.is-open");
+        if (!open) return;
+        open.classList.remove("is-open");
+        open.removeAttribute("role");
+        open.removeAttribute("aria-modal");
+        document.body.classList.remove("sheet-open");
+        if (backdrop) backdrop.hidden = true;
+        if (lastFocus && lastFocus.focus) lastFocus.focus();
+        lastFocus = null;
+      }
+
+      function openSheet(card, source) {
+        if (!card || card.classList.contains("is-open")) return;
+        closeSheet();
+        lastFocus = source || document.activeElement;
+        card.classList.add("is-open");
+        card.setAttribute("role", "dialog");
+        card.setAttribute("aria-modal", "true");
+        document.body.classList.add("sheet-open");
+        if (backdrop) backdrop.hidden = false;
+        var closeBtn = card.querySelector(".close-card");
+        if (closeBtn) closeBtn.focus();
+      }
+
+      function applyFilter(name) {
+        closeSheet();
+        document.querySelectorAll(".group").forEach(function (group) {
+          group.classList.toggle("is-hidden", name !== "all" && group.id !== name);
         });
+        document.querySelectorAll("[data-filter]").forEach(function (el) {
+          var on = el.getAttribute("data-filter") === name;
+          el.classList.toggle("is-on", on);
+          if (el.tagName === "BUTTON") el.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+      }
+
+      function canAdd(card) {
+        var choice = card.querySelector(".variants button[aria-pressed='true'], .prints button[aria-pressed='true'], .swatches button[aria-pressed='true']");
+        if (choice && choice.getAttribute("data-available") === "false") return false;
+        var picker = card.querySelector(".size-picker");
+        if (picker && !card.querySelector(".size-picker button[aria-pressed='true']")) return false;
+        return true;
+      }
+
+      document.addEventListener("click", function (event) {
+        var filter = event.target.closest("[data-filter]");
+        if (filter) {
+          if (filter.tagName === "A") event.preventDefault();
+          applyFilter(filter.getAttribute("data-filter"));
+          var cat = document.getElementById("catalogue");
+          if (cat) cat.scrollIntoView({ behavior: "smooth", block: "start" });
+          closeNav();
+          return;
+        }
+
+        var opener = event.target.closest(".open-card, .select-btn");
+        if (opener) {
+          openSheet(opener.closest(".card"), opener);
+          return;
+        }
+        if (event.target.closest(".close-card") || event.target === backdrop) {
+          closeSheet();
+          return;
+        }
+        if (event.target.closest(".js-open-cart")) closeSheet();
+
+        var add = event.target.closest(".add-to-order");
+        if (add && !add.disabled) {
+          var card = add.closest(".card");
+          if (card && canAdd(card)) closeSheet();
+        }
+
+        if (event.target.closest(".site-nav a")) closeNav();
+      });
+
+      document.addEventListener("keydown", function (event) {
+        if (event.key !== "Escape") return;
+        var drawer = document.getElementById("order-drawer");
+        if (drawer && drawer.classList.contains("is-open")) return;
+        if (document.querySelector(".card.is-open")) closeSheet();
       });
     })();
   </script>
-  <script src="assets/cart.js"></script>
 </body>
 </html>
