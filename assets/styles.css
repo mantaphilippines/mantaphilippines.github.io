@@ -871,24 +871,6 @@ body.drawer-open { overflow: hidden; }
 
 .card-actions .add-row .btn { width: auto; flex: 1 1 10rem; }
 
-
-/* Group section banners */
-.group-banner {
-  margin: 0 0 1rem;
-  border-radius: 6px;
-  overflow: hidden;
-  background: #071420;
-  line-height: 0;
-}
-.group-banner img {
-  width: 100%;
-  height: auto;
-  display: block;
-  aspect-ratio: 2.4 / 1;
-  object-fit: cover;
-  object-position: center;
-}
-
 /* Labeled swatches (Apex colours, Stryder colour + size) */
 .swatches {
   display: grid;
