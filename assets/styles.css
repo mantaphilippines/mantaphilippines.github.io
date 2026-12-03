@@ -158,12 +158,12 @@ a:hover { color: #7dcefb; }
     position: static;
     flex-direction: row;
     align-items: center;
-    gap: 1.6rem;
+    gap: 1.25rem;
     padding: 0;
     background: transparent;
     margin-left: auto;
   }
-  .site-nav a { font-size: 0.95rem; padding: 0; }
+  .site-nav a { font-size: 0.92rem; padding: 0; }
   .cart-toggle { margin-left: 0.4rem; }
 }
 
@@ -536,6 +536,41 @@ body.sheet-open { overflow: hidden; }
 }
 @media (min-width: 900px) {
   .gallery-grid { grid-template-columns: 1fr 1fr 1fr; gap: 1rem; }
+}
+
+/* Coaches & athletes */
+.athletes { padding: 0 0 4.5rem; }
+.athletes-intro {
+  margin: -0.35rem 0 1.35rem;
+  max-width: 36rem;
+  color: var(--muted);
+}
+.feature-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+.feature { margin: 0; }
+.feature img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: #071420;
+}
+.feature figcaption {
+  margin: 0.8rem 0 0;
+  max-width: 40rem;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.15rem;
+  letter-spacing: 0.03em;
+  line-height: 1.25;
+  color: var(--white);
+}
+@media (min-width: 900px) {
+  .feature-grid { grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+  .feature-grid .feature:only-child { grid-column: 1 / -1; }
 }
 
 /* Notes + footer */
