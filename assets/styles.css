@@ -572,6 +572,31 @@ body.sheet-open { overflow: hidden; }
   .feature-grid { grid-template-columns: 1fr 1fr; gap: 1.25rem; }
   .feature-grid .feature:only-child { grid-column: 1 / -1; }
 }
+.athletes-sub {
+  margin: 2.6rem 0 1rem;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 0.82rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--azure);
+}
+.swimmer-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.55rem;
+}
+.swimmer-grid img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1080 / 860;
+  object-fit: cover;
+  border-radius: 6px;
+  background: #071420;
+}
+@media (min-width: 900px) {
+  .swimmer-grid { grid-template-columns: repeat(5, 1fr); gap: 0.75rem; }
+}
 
 /* Notes + footer */
 .notes { padding: 0 0 4rem; }
