@@ -1,0 +1,3 @@
+# Draft catalogue — keep closed to crawlers until Ckyr approves and this is updated for launch.
+User-agent: *
+Disallow: /
