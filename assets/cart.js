@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  var STORAGE_KEY = "manta-ph-cart-v1";
+  var STORAGE_KEY = "manta-ph-cart-v2";
   var MESSENGER = "https://m.me/MantaPhilippines";
   var EMAIL = "mantasports.ph@gmail.com";
   var DISCLAIMER = "Payment and shipping are confirmed by our team in Messenger. No payment is taken on this site.";
@@ -63,25 +63,42 @@
       el.setAttribute("data-empty", n === 0 ? "true" : "false");
     });
     document.querySelectorAll(".js-open-cart").forEach(function (btn) {
-      var label = n ? "Order, " + n + " items" : "Order, empty";
-      if (btn.classList.contains("cart-toggle")) btn.setAttribute("aria-label", label);
+      if (btn.classList.contains("cart-toggle")) {
+        btn.setAttribute("aria-label", n ? "Order, " + n + " items" : "Order, empty");
+      }
     });
   }
 
+  function pressedButton(card) {
+    return card.querySelector(".variants button[aria-pressed='true'], .prints button[aria-pressed='true'], .swatches button[aria-pressed='true']");
+  }
+
   function selectedVariant(card) {
-    var btn = card.querySelector(".variants button[aria-pressed='true'], .prints button[aria-pressed='true']");
+    var btn = pressedButton(card);
+    var photo = card.querySelector(".card-photo");
     if (!btn) {
-      var photo = card.querySelector(".card-photo");
-      return { id: "", label: "", thumb: photo ? photo.getAttribute("src") : "" };
+      return { id: "", label: "", thumb: photo ? photo.getAttribute("src") : "", available: true, size: "", color: "" };
     }
     var label = btn.getAttribute("data-variant") || "";
     var img = btn.querySelector("img");
     var thumb = (img && img.getAttribute("src")) || btn.getAttribute("data-full") || "";
-    return { id: label, label: label, thumb: thumb };
+    return {
+      id: label,
+      label: label,
+      thumb: thumb,
+      available: btn.getAttribute("data-available") !== "false",
+      size: btn.getAttribute("data-size") || "",
+      color: btn.getAttribute("data-color") || ""
+    };
+  }
+
+  function selectedSize(card) {
+    var btn = card.querySelector(".size-picker button[aria-pressed='true']");
+    return btn ? (btn.getAttribute("data-size") || "") : "";
   }
 
   function cardQty(card) {
-    var input = card.querySelector(".qty-input");
+    var input = card.querySelector(".add-row .qty-input");
     var n = parseInt(input && input.value, 10);
     if (!isFinite(n) || n < 1) n = 1;
     if (n > 99) n = 99;
@@ -89,15 +106,65 @@
     return n;
   }
 
+  function syncAddButton(card) {
+    var variant = selectedVariant(card);
+    var btn = card.querySelector(".add-to-order");
+    var note = card.querySelector(".coming-soon-note");
+    if (!btn) return;
+    if (!variant.available) {
+      btn.disabled = true;
+      btn.textContent = "Coming soon";
+      if (note) note.hidden = false;
+    } else {
+      btn.disabled = false;
+      btn.textContent = "Add to order";
+      if (note) note.hidden = true;
+    }
+  }
+
+  function applyPhoto(card, btn) {
+    var photo = card.querySelector(".card-photo");
+    var media = card.querySelector(".card-media");
+    if (photo) {
+      photo.src = btn.getAttribute("data-full");
+      var label = btn.getAttribute("aria-label") || btn.getAttribute("data-variant") || "";
+      if (label) photo.alt = "MANTA " + label.replace(/^View\s+/i, "");
+    }
+    if (media) {
+      var fit = btn.getAttribute("data-media") || "photo";
+      media.classList.toggle("is-photo", fit === "photo");
+    }
+  }
+
   function addFromCard(card) {
+    var variant = selectedVariant(card);
+    if (!variant.available) {
+      showToast("This option is coming soon.");
+      return;
+    }
+    var sizePicker = card.querySelector(".size-picker");
+    var sizeErr = card.querySelector(".size-error");
+    var size = variant.size || selectedSize(card);
+    if (sizePicker && !size) {
+      if (sizeErr) sizeErr.hidden = false;
+      sizePicker.classList.add("needs-size");
+      showToast("Please choose a size.");
+      return;
+    }
+    if (sizeErr) sizeErr.hidden = true;
+    if (sizePicker) sizePicker.classList.remove("needs-size");
+
     var id = card.getAttribute("data-id");
     var name = card.getAttribute("data-name");
     var priceAttr = card.getAttribute("data-price");
     var price = priceAttr === "" || priceAttr == null ? null : parseInt(priceAttr, 10);
     if (priceAttr !== "" && priceAttr != null && !isFinite(price)) return;
-    var variant = selectedVariant(card);
     var qty = cardQty(card);
-    var key = id + "::" + (variant.id || "");
+    var label = variant.label || "";
+    if (size && label.indexOf(size) === -1) {
+      label = label ? (label + " — " + size) : size;
+    }
+    var key = id + "::" + (variant.id || "") + "::" + size;
     var existing = items.find(function (line) { return line.key === key; });
     if (existing) {
       existing.qty = Math.min(99, existing.qty + qty);
@@ -106,10 +173,10 @@
         key: key,
         id: id,
         name: name,
-        variant: variant.label || "",
+        variant: label,
         price: isFinite(price) ? price : null,
         qty: qty,
-        thumb: variant.thumb || (card.querySelector(".card-photo") || {}).src || ""
+        thumb: variant.thumb || (card.querySelector(".card-photo") || {}).getAttribute("src") || ""
       });
     }
     save();
@@ -178,9 +245,7 @@
       }).join("");
     }
     if (subtotalEl) subtotalEl.textContent = peso(pricedSubtotal());
-    if (noteEl) {
-      noteEl.hidden = !hasRequestPrice();
-    }
+    if (noteEl) noteEl.hidden = !hasRequestPrice();
   }
 
   function openDrawer() {
@@ -191,7 +256,6 @@
     document.querySelectorAll(".js-open-cart").forEach(function (btn) {
       btn.setAttribute("aria-expanded", "true");
     });
-    drawer.removeAttribute("hidden");
     var closeBtn = document.getElementById("drawer-close");
     if (closeBtn) closeBtn.focus();
   }
@@ -286,17 +350,6 @@
     return lines.join("\n");
   }
 
-  function copyText(text) {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      return navigator.clipboard.writeText(text).then(function () {
-        return true;
-      }).catch(function () {
-        return fallbackCopy(text);
-      });
-    }
-    return Promise.resolve(fallbackCopy(text));
-  }
-
   function fallbackCopy(text) {
     var area = document.createElement("textarea");
     area.value = text;
@@ -309,6 +362,17 @@
     try { ok = document.execCommand("copy"); } catch (e) {}
     document.body.removeChild(area);
     return ok;
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(function () {
+        return true;
+      }).catch(function () {
+        return fallbackCopy(text);
+      });
+    }
+    return Promise.resolve(fallbackCopy(text));
   }
 
   function sendMessenger() {
@@ -325,8 +389,7 @@
     if (!validate()) return;
     var text = buildSummary();
     var subject = "MANTA PH order request — " + fieldValue("order-name");
-    var href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(text);
-    window.location.href = href;
+    window.location.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(text);
   }
 
   document.addEventListener("click", function (event) {
@@ -340,12 +403,41 @@
       closeDrawer();
       return;
     }
-    var addBtn = event.target.closest(".add-to-order");
-    if (addBtn) {
-      var card = addBtn.closest(".card");
-      if (card) addFromCard(card);
+
+    var choice = event.target.closest("button[data-full]");
+    if (choice) {
+      var group = choice.closest(".variants, .prints, .swatches");
+      var card = choice.closest(".card");
+      if (group && card) {
+        applyPhoto(card, choice);
+        group.querySelectorAll("button[data-full]").forEach(function (b) {
+          b.setAttribute("aria-pressed", b === choice ? "true" : "false");
+        });
+        syncAddButton(card);
+      }
       return;
     }
+
+    var sizeBtn = event.target.closest(".size-picker button[data-size]");
+    if (sizeBtn) {
+      var picker = sizeBtn.closest(".size-picker");
+      var sizeCard = sizeBtn.closest(".card");
+      picker.querySelectorAll("button[data-size]").forEach(function (b) {
+        b.setAttribute("aria-pressed", b === sizeBtn ? "true" : "false");
+      });
+      picker.classList.remove("needs-size");
+      var err = sizeCard && sizeCard.querySelector(".size-error");
+      if (err) err.hidden = true;
+      return;
+    }
+
+    var addBtn = event.target.closest(".add-to-order");
+    if (addBtn) {
+      var addCard = addBtn.closest(".card");
+      if (addCard) addFromCard(addCard);
+      return;
+    }
+
     var qtyBtn = event.target.closest(".qty-btn");
     if (qtyBtn) {
       var delta = parseInt(qtyBtn.getAttribute("data-qty") || qtyBtn.getAttribute("data-line-qty") || "0", 10);
@@ -366,6 +458,7 @@
       }
       return;
     }
+
     var removeBtn = event.target.closest(".line-remove");
     if (removeBtn) {
       var row = removeBtn.closest(".cart-line");
@@ -395,5 +488,6 @@
   if (messengerBtn) messengerBtn.addEventListener("click", sendMessenger);
   if (emailBtn) emailBtn.addEventListener("click", sendEmail);
 
+  document.querySelectorAll(".card").forEach(syncAddButton);
   render();
 })();
